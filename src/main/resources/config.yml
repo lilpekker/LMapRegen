@@ -1,0 +1,67 @@
+# LMapRegen yapilandirmasi
+# Degisikliklerden sonra /mapregen yenile komutunu kullanabilirsin.
+
+debug:
+  # OFF   : Debug gunlugu kapali
+  # ERROR : Hatalar ve hatali kullanimlar konsola yazilir
+  # USAGE : Komutlar ve islemler konsola yazilir
+  # ALL   : Hatalar ve kullanim loglarinin tamami yazilir
+  # Ornek: mode: "USAGE"
+  mode: "OFF"
+
+limits:
+  # Olusturulabilecek maksimum blok sayisi (X * Y * Z).
+  # Ornek: 100000
+  max-blocks: 250000
+  # Her eksen icin maksimum uzunluk (1 - 32767).
+  # Ornek: 256
+  max-dimension: 512
+
+performance:
+  # Yenileme sirasinda her tick'te en fazla degistirilecek blok sayisi.
+  # Ornek: 1000
+  blocks-per-tick: 2000
+  # Schematic olusturulurken her tick'te okunacak blok sayisi.
+  # Ornek: 1000
+  capture-blocks-per-tick: 2000
+  # Yenileme sirasinda bir tick'te blok yazimina ayrilacak hedef sure (ms).
+  # Blok sayisi sinirindan bagimsizdir; agir bloklarda tick spike'ini onler.
+  # Ornek: 3
+  target-tick-time-ms: 5
+  # Schematic olusturulurken bir tick'te blok okumaya ayrilacak hedef sure (ms).
+  # Ornek: 3
+  capture-target-tick-time-ms: 5
+  # Ayni anda chunk yukleme istegi sayisi.
+  # Ornek: 2
+  max-concurrent-chunk-loads: 4
+  # Her tick'te baslatilacak en fazla chunk yukleme istegi.
+  # Ornek: 2
+  chunk-loads-per-tick: 4
+  # Okunacak en buyuk .schem dosyasi (MB). Sisik dosyalara karsi koruma.
+  # Ornek: 64
+  max-schematic-file-size-mb: 32
+
+progress:
+  # true ise islem sirasinda yetkili oyunculara action bar ile ilerleme gosterilir.
+  # Ornek: false
+  action-bar: true
+  # Ilerleme mesajlari kac tick'te bir guncellensin.
+  # Ornek: 20
+  update-interval-ticks: 10
+
+list:
+  # /mapregen list sayfasinda gosterilecek schematic sayisi.
+  # Ornek: 10
+  page-size: 5
+
+scheduler:
+  # true oldugunda asagidaki gorevler otomatik yenileme yapar.
+  enabled: false
+  # Her gorev icin ayri aralik tanimlanir; sure saniyedir.
+  # Birden fazla gorev eklenebilir. Ornek:
+  # tasks:
+  #   - schematic: "ornek"
+  #     interval-seconds: 300
+  #   - schematic: "baska-ornek"
+  #     interval-seconds: 900
+  tasks: []

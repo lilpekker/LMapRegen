@@ -1,0 +1,20 @@
+name: LMapRegen
+version: '${version}'
+main: org.lilpekker.lmapregen.LMapRegen
+api-version: '1.21'
+description: Seçili alanları .schem olarak kaydeden, kontrollü ve kesintisiz şekilde yenileyen harita regenerasyon plugini.
+authors: [ lilpekker ]
+website: craftfix.com.tr
+load: POSTWORLD
+
+commands:
+  mapregen:
+    description: LMapRegen ana komutu.
+    usage: /mapregen <alet|olustur|sifirla|sil|list|yenile>
+    permission: lmapregen.admin
+    permission-message: Bu komutu kullanmak için lmapregen.admin iznine ihtiyacın var.
+
+permissions:
+  lmapregen.admin:
+    description: LMapRegen komutlarını ve seçim baltasını kullanma izni.
+    default: op

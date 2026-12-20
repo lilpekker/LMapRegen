@@ -1,0 +1,166 @@
+prefix: "<dark_aqua><bold>LMapRegen</bold></dark_aqua><dark_gray> ❯ </dark_gray>"
+
+common:
+  unknown-error: "bilinmeyen hata"
+  unknown-world: "bilinmiyor"
+
+command:
+  no-permission: "Bu komutu kullanmak için lmapregen.admin iznine ihtiyacın var."
+  player-only: "Bu komut yalnızca oyuncular tarafından kullanılabilir."
+  disabled: "Plugin şu anda devre dışı."
+  invalid-name: "Geçersiz schematic adı.\n  <gray>En fazla:</gray> <white>{max} karakter</white> • <gray>Yalnızca a-z, 0-9, _ ve - kullanılabilir</gray>"
+  usage:
+    tool: "Kullanım: /{label} alet"
+    create: "Kullanım: /{label} olustur \\<isim>"
+    create-confirm: "Kullanım: /{label} olustur \\<isim> [onayla]"
+    regenerate: "Kullanım: /{label} sifirla \\<schematic>"
+    delete: "Kullanım: /{label} sil \\<schematic>"
+    list: "Kullanım: /{label} list [sayfa]"
+    reload: "Kullanım: /{label} yenile"
+    line:
+      tool: "  <aqua><bold>/{label} alet</bold></aqua><dark_gray> › </dark_gray><gray>özel seçim baltasını al (sol tık: Pos1, sağ tık: Pos2)</gray>"
+      create: "  <aqua><bold>/{label} olustur \\<isim> [onayla]</bold></aqua><dark_gray> › </dark_gray><gray>seçimi .schem olarak kaydet</gray>"
+      create-confirm: "  <aqua><bold>/{label} olustur \\<isim> onayla</bold></aqua><dark_gray> › </dark_gray><gray>mevcut dosyanın üzerine yaz</gray>"
+      regenerate: "  <aqua><bold>/{label} sifirla \\<schematic></bold></aqua><dark_gray> › </dark_gray><gray>schematic'i orijinal konumuna yeniden uygula</gray>"
+      delete: "  <aqua><bold>/{label} sil \\<schematic></bold></aqua><dark_gray> › </dark_gray><gray>schematic'i onaylı olarak sil</gray>"
+      list: "  <aqua><bold>/{label} list [sayfa]</bold></aqua><dark_gray> › </dark_gray><gray>kayıtlı schematic'leri listele</gray>"
+      reload: "  <aqua><bold>/{label} yenile</bold></aqua><dark_gray> › </dark_gray><gray>config.yml ve zamanlayıcıyı yeniden yükle</gray>"
+  title: "Komutlar"
+
+tool:
+  name: "LMapRegen Seçim Baltası"
+  lore:
+    pos1: "Sol tık: Pos1"
+    pos2: "Sağ tık: Pos2"
+    usage: "Yalnızca alan seçimi için kullanılır."
+  inventory-full: "Envanterinde boş yer yok; seçim baltası verilemedi."
+  given: "Seçim baltası envanterine eklendi.\n  <gray>Sol tık:</gray> <white>Pos1</white> • <gray>Sağ tık:</gray> <white>Pos2</white>"
+
+button:
+  overwrite:
+    label: "[Onayla]"
+    hover: "Mevcut schematic dosyasının üzerine yaz"
+  delete-confirm:
+    label: "[Onayla]"
+    hover: "Schematic'i ve kaydını kalıcı olarak sil"
+  delete-cancel:
+    label: "[İptal]"
+    hover: "Silme işlemini iptal et"
+  list-prev:
+    label: "[‹ Önceki]"
+    hover: "Önceki sayfa"
+  list-next:
+    label: "[Sonraki ›]"
+    hover: "Sonraki sayfa"
+
+create:
+  player-busy: "Zaten devam eden bir schematic oluşturma işlemin var. Bitmesini beklemelisin."
+  name-busy: "{name} adı için şu anda başka bir işlem (yenileme, silme veya oluşturma) sürüyor."
+  no-selection: "Önce /{label} alet komutuyla seçim baltası al ve sol/sağ tık ile Pos1 ve Pos2'yi belirle."
+  incomplete-selection: "Seçim tamamlanmadı: hem Pos1 hem Pos2 işaretlenmiş olmalı."
+  world-missing: "Seçim yapılan dünya artık yüklü değil. Lütfen seçimi yeniden yap."
+  invalid-coordinates: "Seçim koordinatları dünya sınırları için geçersiz."
+  outside-world-height: "Seçim dünyanın yükseklik sınırları dışında kalıyor."
+  too-wide: "Seçim çok geniş: her eksen en fazla {max} blok olabilir."
+  too-large: "Seçim çok büyük: en fazla {max} blok kaydedilebilir."
+  failed: "Schematic oluşturma işlemi başlatılamadı; ayrıntılar için konsola bak."
+
+overwrite:
+  prompt: "{name} adlı schematic zaten mevcut."
+  prompt-details: "{name} adlı schematic zaten mevcut.\n  <gray>Boyut:</gray> <white>{dimensions}</white> • <gray>Blok:</gray> <white>{blocks}</white> • <gray>Dosya:</gray> <white>{size}</white>"
+  hint: "<gray>Üzerine yazmak için: </gray>"
+
+regenerate:
+  not-found: "Kayıtlı schematic bulunamadı: {name}"
+  name-busy: "{name} için şu anda başka bir işlem sürüyor (yenileme, silme veya oluşturma)."
+  invalid-metadata: "Schematic kaydı tutarsız görünüyor: {name}"
+  world-missing: "Schematic'in dünyası yüklü değil: {world}"
+  invalid-coordinates: "Schematic koordinatları dünya sınırları için geçersiz: {name}"
+  outside-world-height: "Schematic koordinatları dünyanın yükseklik sınırları dışında: {name}"
+  too-large: "Schematic boyutları veya blok sayısı izin verilen sınırı aşıyor: {name}"
+  failed: "Yenileme başlatılamadı; ayrıntılar için konsola bak."
+
+delete:
+  console-confirm: "Silme onayı için komutu oyuncu olarak kullanmalısın."
+  player-only: "Silme onayı yalnızca oyuncular tarafından verilebilir."
+  not-found: "Kayıtlı schematic bulunamadı: {name}"
+  not-found-gone: "Kayıtlı schematic bulunamadı (başka biri silmiş olabilir): {name}"
+  busy: "{name} için şu anda devam eden bir işlem var; silme işlemi şimdilik yapılamaz."
+  busy-failed: "{name} için şu anda devam eden bir işlem var; silme işlemi yapılamadı."
+  prompt: "{name} adlı schematic kalıcı olarak silinsin mi?\n  <gray>Dosya:</gray> <white>{size}</white> • <gray>Bu işlem geri alınamaz</gray> • <gray>Onay süresi:</gray> <white>20 saniye</white>"
+  not-owner: "Bu silme onayı başka bir oyuncuya ait; yalnızca isteği yapan oyuncu onaylayabilir."
+  invalid: "Silme onayı bu schematic ile eşleşmiyor."
+  stale: "Schematic bu onay isteğinden sonra değiştirildi veya silindi; silmek için yeni bir onay oluştur: /{label} sil {name}"
+  expired: "Bu silme onayı geçersiz veya süresi dolmuş. Yeni bir onay için /{label} sil {name} komutunu kullan."
+  cancel-done: "Silme işlemi iptal edildi: {name}"
+  cancel-not-owner: "Bu silme isteği başka bir oyuncuya ait; yalnızca isteği yapan oyuncu iptal edebilir."
+  cancel-invalid: "İptal isteği bu schematic ile eşleşmiyor."
+  cancel-expired: "Bu silme isteği geçersiz veya süresi dolmuş."
+  deleting: "Schematic siliniyor: <aqua>{name}</aqua>"
+  failed: "Schematic silinemedi: {name} - {error}"
+  already-gone: "Schematic zaten kayıtlı değildi: {name}"
+  success: "Schematic silindi: <aqua>{name}</aqua>\n  <gray>Dosya:</gray> <white>{size}</white> • <gray>{detail}</gray> • <gray>Yeni oluşturmak için: /{label} olustur {name}</gray>"
+  detail-with-file: "Kayıt ve dosya silindi"
+  detail-record-only: "Kayıt silindi (dosya diskte yoktu)"
+
+list:
+  empty: "Henüz kayıtlı schematic yok. <aqua><bold>/mapregen alet</bold></aqua><gray> ile alan seçip </gray><aqua><bold>/mapregen olustur \\<isim></bold></aqua><gray> kullanabilirsin.</gray>"
+  page-out-of-range: "Sayfa {page} mevcut değil; son sayfa gösteriliyor ({pageCount})."
+  header: "Schematic listesi <aqua>({page}/{pageCount})</aqua> • <gray>Toplam:</gray> <white>{total} kayıt</white>"
+  entry: "  <dark_gray>{index}. </dark_gray><aqua>{name}</aqua> • <gray>Boyut:</gray> <white>{dimensions}</white> • <gray>Blok:</gray> <white>{blocks}</white> • <gray>Dosya:</gray> <white>{size}</white>"
+  entry-detail: "  <gray>Dünya:</gray> <white>{world}</white> • <gray>Konum: </gray><white>({minX}, {minY}, {minZ})</white><dark_gray> → </dark_gray><white>({maxX}, {maxY}, {maxZ})</white>"
+  invalid-page: "Sayfa numarası geçerli bir tam sayı olmalı: {page}"
+  min-page: "Sayfa numarası en az 1 olmalı."
+
+reload:
+  success: "Yapılandırma yeniden yüklendi."
+  details: "  <gray>Zamanlayıcı:</gray> <white>{scheduler}</white> • <gray>Debug:</gray> <white>{debug}</white>"
+  scheduler-enabled: "{count} görev etkin"
+  scheduler-disabled: "devre dışı"
+  all-valid: "Tüm ayarlar geçerli."
+  warnings: "Bazı ayarlar düzeltildi ({count} uyarı):"
+  warning-line: "  <gray>• {warning}</gray>"
+  info: "Çalışan işlemler kesilmedi; yeni ayarlar sonraki tick'ten geçerli."
+
+selection:
+  pos1: "Pos1 seçildi • <aqua>{coords}</aqua> • <gray>{world}</gray>"
+  pos2: "Pos2 seçildi • <aqua>{coords}</aqua> • <gray>{world}</gray>"
+  reset-other: "Diğer nokta farklı bir dünyadaydı; önceki seçim sıfırlandı. Yeni alanı seçmek için diğer noktayı da işaretle."
+  complete: "Seçim tamamlandı.\n  <gray>Boyut:</gray> <white>{dimensions}</white> • <gray>Blok:</gray> <white>{volume}</white>"
+  save-hint: "Kaydetmek için <aqua><bold>/mapregen olustur \\<isim></bold></aqua><gray> kullan.</gray>"
+  other-point: "Diğer noktayı seçmek için sol tık (Pos1) veya sağ tık (Pos2) kullan."
+
+progress:
+  preparing: "<aqua>{name}</aqua> <dark_gray> │ </dark_gray><gray>Chunk'lar hazırlanıyor</gray> <dark_gray> │ </dark_gray><gray>Kalan:</gray> <white>{remaining}</white>"
+  working: "<aqua>{name}</aqua> <dark_gray> │ </dark_gray><gray>{stage}</gray> <dark_gray> │ </dark_gray><yellow>%{percent}</yellow> <gray>({done}/{total})</gray>"
+  stage:
+    capture: "oluşturuluyor"
+    regenerate: "yenileniyor"
+
+capture:
+  starting: "Schematic oluşturuluyor: <aqua>{name}</aqua> • <white>{dimensions}</white> • <gray>Blok:</gray> <white>{volume}</white>"
+  save-failed: "Schematic kaydedilemedi: {error}"
+  saved: "Schematic kaydedildi: <aqua>{name}</aqua>\n  <gray>Boyut:</gray> <white>{dimensions}</white> • <gray>Blok:</gray> <white>{blocks}</white> • <gray>Block entity:</gray> <white>{blockEntities}</white> • <gray>Dosya:</gray> <white>{size}</white> • <gray>En yoğun tick:</gray> <white>{peakTick} ms</white>"
+  budget-overrun: "  <gray>Bütçe aşımı:</gray> <yellow>{ticks} tick</yellow>"
+  overwritten: "  <yellow>Önceki dosyanın üzerine yazıldı</yellow>"
+  failed: "Schematic oluşturulamadı: {reason}"
+  reason:
+    chunks: "Chunklar yüklenemedi: {error}"
+    unexpected: "Bloklar okunurken beklenmeyen bir hata oluştu."
+
+regeneration:
+  too-large-dimensions: "Schematic boyutları izin verilen sınırı aşıyor: {dimensions} (en fazla {max})."
+  too-large-blocks: "Schematic blok sayısı izin verilen sınırı aşıyor: {volume} (en fazla {max})."
+  loading: "Schematic yükleniyor: <aqua>{name}</aqua> • <white>{dimensions}</white> • <gray>Blok:</gray> <white>{blocks}</white>"
+  load-failed: "Schematic yüklenemedi: {name} - {error}"
+  world-missing: "Schematic'in dünyası yüklü değil: {world}"
+  outside-world-height: "Schematic koordinatları dünyanın yükseklik sınırları dışında."
+  preparing: "Yenileme hazırlanıyor: <aqua>{name}</aqua> • <gray>chunk'lar yükleniyor</gray>"
+  start-failed: "Yenileme başlatılamadı: {name} - {error}"
+  completed: "Yenileme tamamlandı: <aqua>{name}</aqua>\n  <gray>Değişen:</gray> <white>{changed}</white> • <gray>Atlanan:</gray> <white>{skipped}</white> • <gray>Block entity:</gray> <white>{blockEntities}</white> • <gray>En yoğun tick:</gray> <white>{peakTick} ms</white> • <gray>Süre:</gray> <white>{duration}</white>"
+  failed-block-entities: "  <gray>Hatalı block entity:</gray> <red>{count}</red>"
+  budget-overrun: "  <gray>Bütçe aşımı:</gray> <yellow>{ticks} tick</yellow>"
+  failed: "Yenileme başarısız: {name} - {reason}"
+  reason:
+    chunks: "Chunk'lar yüklenemedi: {error}"
+    unexpected: "Beklenmeyen bir hata oluştu: {error}"
